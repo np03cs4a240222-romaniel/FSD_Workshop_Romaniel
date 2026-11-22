@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnHub | Student Learning Resource Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. Website Structure: header with branding -->
+  <header class="site-header">
+    <h1>LearnHub</h1>
+    <p>Your free student learning resource platform</p>
+  </header>
+
+  <!-- Navigation menu (Flexbox) -->
+  <nav class="main-nav">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#media">Media</a></li>
+      <li><a href="#announcements">Announcements</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main layout: main content + sidebar (CSS Grid) -->
+  <div class="page-layout">
+
+    <main>
+      <!-- Welcome section -->
+      <section id="home" class="section">
+        <h2>Welcome to LearnHub</h2>
+        <p>LearnHub gives students easy access to courses, study materials, tutorials and multimedia content in one place.</p>
+        <figure>
+          <img src="images/hero.svg" alt="Blue banner with the text Learn Anything">
+          <figcaption>Figure 1: Learn at your own pace, anywhere.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Courses section (Grid of cards) -->
+      <section id="courses" class="section">
+        <h2>Popular Courses</h2>
+        <div class="card-grid">
+          <article class="card">
+            <img src="images/html.svg" alt="Orange card showing HTML Basics">
+            <h3>HTML Basics</h3>
+            <p>Learn how to structure web pages using semantic HTML.</p>
+            <a href="#resources">View resources</a>
+          </article>
+          <article class="card">
+            <img src="images/css.svg" alt="Blue card showing CSS Styling">
+            <h3>CSS Styling</h3>
+            <p>Style pages with colors, Flexbox, Grid and media queries.</p>
+            <a href="#resources">View resources</a>
+          </article>
+          <article class="card">
+            <img src="images/js.svg" alt="Yellow card showing JavaScript">
+            <h3>JavaScript</h3>
+            <p>Add interactivity to your websites with JavaScript.</p>
+            <a href="#resources">View resources</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Resources section -->
+      <section id="resources" class="section">
+        <h2>Study Resources</h2>
+        <article>
+          <h3>Study Tips</h3>
+          <img class="small-img" src="images/study.svg" alt="Green banner with the text Study Tips">
+          <ul>
+            <li>Make a weekly study timetable.</li>
+            <li>Take short breaks every 45 minutes.</li>
+            <li>Practice by building small projects.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Useful Links</h3>
+          <ol>
+            <li><a href="https://developer.mozilla.org" target="_blank">MDN Web Docs</a></li>
+            <li><a href="https://www.w3schools.com" target="_blank">W3Schools</a></li>
+            <li><a href="https://css-tricks.com" target="_blank">CSS-Tricks</a></li>
+          </ol>
+        </article>
+      </section>
+
+      <!-- Multimedia section -->
+      <section id="media" class="section">
+        <h2>Videos and Audio</h2>
+        <article>
+          <h3>Intro Video</h3>
+          <video controls width="100%">
+            <source src="media/intro.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </article>
+        <article>
+          <h3>Study Podcast</h3>
+          <audio controls>
+            <source src="media/podcast.mp3" type="audio/mpeg">
+            Your browser does not support the audio tag.
+          </audio>
+        </article>
+      </section>
+    </main>
+
+    <!-- Sidebar -->
+    <aside id="announcements" class="sidebar">
+      <h2>Announcements</h2>
+      <ul>
+        <li>New CSS module added this week.</li>
+        <li>Quiz on HTML basics on Friday.</li>
+        <li>Library open until 8 PM.</li>
+      </ul>
+      <h2>Quick Links</h2>
+      <ul>
+        <li><a href="#courses">All Courses</a></li>
+        <li><a href="#resources">Study Tips</a></li>
+        <li><a href="#media">Watch and Listen</a></li>
+      </ul>
+    </aside>
+
+  </div>
+
+  <!-- Footer (Grid) -->
+  <footer class="site-footer">
+    <div>
+      <h3>LearnHub</h3>
+      <p>Helping students learn better.</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p>Email: info@learnhub.com</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <p><a href="#home">Back to top</a></p>
+    </div>
+    <p class="copyright">&copy; 2026 LearnHub. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

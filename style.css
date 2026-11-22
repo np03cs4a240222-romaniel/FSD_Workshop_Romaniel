@@ -1,0 +1,211 @@
+/* ---------- Base / Typography ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background-color: #f3f4f6;
+}
+
+h1, h2, h3 {
+  margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 10px;
+}
+
+ul, ol {
+  margin-left: 20px;
+  margin-bottom: 10px;
+}
+
+a {
+  color: #2563eb;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background-color: #1e3a8a;
+  color: #fff;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+/* ---------- Navigation (Flexbox) ---------- */
+.main-nav {
+  background-color: #2563eb;
+}
+
+.main-nav ul {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 10px;
+}
+
+.main-nav a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+}
+
+.main-nav a:hover {
+  background-color: #1e3a8a;
+}
+
+/* ---------- Main layout (CSS Grid) ---------- */
+.page-layout {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+.section {
+  background-color: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.section h2 {
+  color: #1e3a8a;
+  border-bottom: 2px solid #2563eb;
+  padding-bottom: 5px;
+}
+
+.section article {
+  margin-bottom: 15px;
+}
+
+/* ---------- Figure ---------- */
+figure img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+figcaption {
+  font-size: 14px;
+  font-style: italic;
+  color: #555;
+  margin-top: 5px;
+}
+
+.small-img {
+  max-width: 250px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+}
+
+/* ---------- Cards (Grid) ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.card {
+  background-color: #f9fafb;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  background-color: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 20px;
+  align-self: start;
+}
+
+.sidebar h2 {
+  font-size: 18px;
+  color: #1e3a8a;
+}
+
+/* ---------- Footer (Grid) ---------- */
+.site-footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  background-color: #1e3a8a;
+  color: #fff;
+  padding: 25px 20px;
+}
+
+.site-footer a {
+  color: #bfdbfe;
+}
+
+.copyright {
+  grid-column: 1 / -1;   /* spans all columns */
+  text-align: center;
+  border-top: 1px solid #3b5bb5;
+  padding-top: 10px;
+  margin-bottom: 0;
+}
+
+/* ---------- Responsive: Tablet ---------- */
+@media (max-width: 900px) {
+  .page-layout {
+    grid-template-columns: 1fr;   /* sidebar moves below main */
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Responsive: Mobile ---------- */
+@media (max-width: 600px) {
+  .main-nav ul {
+    flex-direction: column;       /* stack nav links */
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header {
+    padding: 20px 10px;
+  }
+}
