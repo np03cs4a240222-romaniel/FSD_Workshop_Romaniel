@@ -209,3 +209,14 @@ figcaption {
     padding: 20px 10px;
   }
 }
+
+/* ---------- Week 2: course tag ---------- */
+.tag {
+  display: inline-block;
+  background-color: #dbeafe;
+  color: #1e3a8a;
+  font-size: 13px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}

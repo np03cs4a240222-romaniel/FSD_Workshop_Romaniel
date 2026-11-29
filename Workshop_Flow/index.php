@@ -1,3 +1,36 @@
+<?php
+  require_once 'functions.php';
+
+  // All courses are stored in one array. Each course is its own array.
+  $featuredCourses = [
+    [
+      "title"       => "HTML Basics",
+      "description" => "Learn how to structure web pages using semantic HTML.",
+      "image"       => "image/HTML.jpg",
+      "alt"         => "HTML",
+      "category"    => ["Level" => "Beginner", "Length" => 4]
+    ],
+    [
+      "title"       => "CSS Styling",
+      "description" => "Style pages with colors, Flexbox, Grid and media queries.",
+      "image"       => "image/CSS.jpg",
+      "alt"         => "CSS",
+      "category"    => ["Level" => "Beginner", "Length" => 5]
+    ],
+    [
+      "title"       => "JavaScript",
+      "description" => "Add interactivity to your websites with JavaScript.",
+      "image"       => "image/java.jpg",
+      "alt"         => "JAVA",
+      "category"    => ["Level" => "Intermediate", "Length" => 6]
+    ]
+  ];
+
+  // Use the functions from functions.php
+  $beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+  $courseSummaries = getCourseSummaries($featuredCourses);
+  $totalWeeks      = getTotalWeeks($featuredCourses);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,25 +76,43 @@
       <section id="courses" class="section">
         <h2>Popular Courses</h2>
         <div class="card-grid">
+<?php foreach ($featuredCourses as $course): ?>
           <article class="card">
-            <img src="image/HTML.jpg" alt="HTML">
-            <h3>HTML Basics</h3>
-            <p>Learn how to structure web pages using semantic HTML.</p>
+            <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+            <h3><?= $course["title"] ?></h3>
+            <p><?= $course["description"] ?></p>
+            <span class="tag"><?= $course["category"]["Level"] ?> &middot; <?= formatDuration($course["category"]["Length"]) ?></span>
             <a href="#resources">View resources</a>
           </article>
-          <article class="card">
-            <img src="image/CSS.jpg" alt="CSS">
-            <h3>CSS Styling</h3>
-            <p>Style pages with colors, Flexbox, Grid and media queries.</p>
-            <a href="#resources">View resources</a>
-          </article>
-          <article class="card">
-            <img src="image/java.jpg" alt="JAVA">
-            <h3>JavaScript</h3>
-            <p>Add interactivity to your websites with JavaScript.</p>
-            <a href="#resources">View resources</a>
-          </article>
+<?php endforeach; ?>
         </div>
+      </section>
+
+      <!-- Beginner courses (array_filter) -->
+      <section id="beginner" class="section">
+        <h2>Beginner Courses</h2>
+        <div class="card-grid">
+<?php foreach ($beginnerCourses as $course): ?>
+          <article class="card">
+            <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+            <h3><?= $course["title"] ?></h3>
+            <p><?= $course["description"] ?></p>
+            <span class="tag"><?= $course["category"]["Level"] ?> &middot; <?= formatDuration($course["category"]["Length"]) ?></span>
+            <a href="#resources">View resources</a>
+          </article>
+<?php endforeach; ?>
+        </div>
+      </section>
+
+      <!-- Course at a glance (array_map) and total (array_reduce) -->
+      <section id="glance" class="section">
+        <h2>Course at a glance</h2>
+        <ul>
+<?php foreach ($courseSummaries as $summary): ?>
+          <li><?= $summary ?></li>
+<?php endforeach; ?>
+        </ul>
+        <p><strong>Total study time: <?= formatDuration($totalWeeks) ?></strong></p>
       </section>
 
       <!-- Resources section -->
