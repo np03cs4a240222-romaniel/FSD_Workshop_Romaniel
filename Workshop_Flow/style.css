@@ -220,3 +220,7 @@ figcaption {
   border-radius: 4px;
   margin-bottom: 8px;
 }
+
+.card a {
+  display: block;
+}
