@@ -1,3 +1,14 @@
+/* ---------- Colors (change the theme here) ---------- */
+:root {
+  --dark: #1e3a8a;
+  --main: #2563eb;
+  --light: #dbeafe;
+  --bg: #f3f4f6;
+  --border: #e5e7eb;
+  --text: #1f2937;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
 /* ---------- Base / Typography ---------- */
 * {
   box-sizing: border-box;
@@ -5,11 +16,16 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;      /* keeps headings visible under the sticky nav */
+}
+
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
   line-height: 1.6;
-  color: #222;
-  background-color: #f3f4f6;
+  color: var(--text);
+  background-color: var(--bg);
 }
 
 h1, h2, h3 {
@@ -21,12 +37,16 @@ p {
 }
 
 ul, ol {
-  margin-left: 20px;
+  margin-left: 22px;
   margin-bottom: 10px;
 }
 
+li {
+  margin-bottom: 6px;
+}
+
 a {
-  color: #2563eb;
+  color: var(--main);
 }
 
 img, video {
@@ -37,15 +57,39 @@ img, video {
 
 /* ---------- Header ---------- */
 .site-header {
-  background-color: #1e3a8a;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.15), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.10), transparent 40%),
+    linear-gradient(135deg, #1e3a8a, #2563eb);
   color: #fff;
   text-align: center;
-  padding: 30px 20px;
+  padding: 45px 20px;
+}
+
+.site-header h1 {
+  font-size: 2.8rem;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  margin-bottom: 12px;
+}
+
+.site-header p {
+  display: inline-block;
+  font-size: 1.05rem;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 6px 20px;
+  border-radius: 20px;
+  margin-bottom: 0;
 }
 
 /* ---------- Navigation (Flexbox) ---------- */
 .main-nav {
-  background-color: #2563eb;
+  background-color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 3px solid var(--main);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
 }
 
 .main-nav ul {
@@ -54,118 +98,294 @@ img, video {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   list-style: none;
   margin: 0;
-  padding: 10px;
+  padding: 8px 10px;
+}
+
+.main-nav li {
+  margin-bottom: 0;
 }
 
 .main-nav a {
   display: block;
-  color: #fff;
+  color: var(--dark);
   text-decoration: none;
-  padding: 8px 16px;
-  border-radius: 4px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 20px;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .main-nav a:hover {
-  background-color: #1e3a8a;
+  background-color: var(--main);
+  color: #fff;
 }
 
 /* ---------- Main layout (CSS Grid) ---------- */
 .page-layout {
   display: grid;
   grid-template-columns: 3fr 1fr;
-  gap: 20px;
+  gap: 25px;
   max-width: 1100px;
-  margin: 20px auto;
-  padding: 0 15px;
+  margin: 30px auto 0;
+  padding: 0 20px;
 }
 
 .section {
   background-color: #fff;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  padding: 20px;
-  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 25px;
+  margin-bottom: 25px;
 }
 
 .section h2 {
-  color: #1e3a8a;
-  border-bottom: 2px solid #2563eb;
-  padding-bottom: 5px;
+  color: var(--dark);
+  border-bottom: 3px solid var(--main);
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+}
+
+.section h3 {
+  color: var(--dark);
 }
 
 .section article {
-  margin-bottom: 15px;
+  margin-bottom: 18px;
+}
+
+.section article:last-child,
+.section p:last-child,
+.section ul:last-child {
+  margin-bottom: 0;              /* no extra space at the bottom of a box */
 }
 
 /* ---------- Figure ---------- */
 figure img {
   width: 100%;
-  border-radius: 6px;
+  border-radius: 10px;
 }
 
 figcaption {
   font-size: 14px;
   font-style: italic;
-  color: #555;
-  margin-top: 5px;
+  color: #6b7280;
+  text-align: center;
+  margin-top: 8px;
 }
 
 .small-img {
   max-width: 250px;
-  margin-bottom: 10px;
-  border-radius: 6px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
 }
 
 /* ---------- Cards (Grid) ---------- */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
+  gap: 20px;
 }
 
 .card {
-  background-color: #f9fafb;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: var(--shadow);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
 }
 
 .card img {
-  border-radius: 4px;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  margin-bottom: 6px;
+}
+
+.card p {
+  flex-grow: 1;                  /* pushes tag and link to the bottom */
+  font-size: 15px;
+  color: #4b5563;
+}
+
+/* Course tag (Level and Length) */
+.tag {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--light);
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+/* "View resources" link styled like a button */
+.card a {
+  display: block;
+  text-align: center;
+  background-color: var(--main);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.card a:hover {
+  background-color: var(--dark);
+}
+
+/* ---------- Course at a glance ---------- */
+#glance ul {
+  list-style: none;
+  margin-left: 0;
+  margin-bottom: 15px;
+}
+
+#glance li {
+  background-color: #f9fafb;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--main);
+  border-radius: 6px;
+  padding: 10px 15px;
   margin-bottom: 8px;
+  transition: background-color 0.2s;
+}
+
+#glance li:hover {
+  background-color: var(--light);
+}
+
+#glance p {
+  background-color: var(--dark);
+  color: #fff;
+  text-align: center;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 0;
+}
+
+/* ---------- Study Resources ---------- */
+#resources {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+#resources h2 {
+  grid-column: 1 / -1;           /* heading spans both columns */
+  margin-bottom: 0;
+}
+
+#resources article {
+  background-color: #f9fafb;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 0;
+}
+
+#resources .small-img {
+  width: 100%;
+  max-width: 100%;
+  height: 170px;
+  object-fit: cover;
+  margin-bottom: 14px;
+}
+
+#resources li::marker {
+  color: var(--main);
+  font-weight: bold;
+}
+
+#resources ol a {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+#resources ol a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Video / Audio ---------- */
+#media article {
+  background-color: #f9fafb;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+}
+
+#media h3 {
+  margin-bottom: 12px;
+}
+
+#media video {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  background-color: #000;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+#media audio {
+  width: 100%;
+  max-width: 640px;
 }
 
 /* ---------- Sidebar ---------- */
 .sidebar {
   background-color: #fff;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 22px;
   align-self: start;
+  position: sticky;
+  top: 80px;                     /* stays in view below the nav while scrolling */
 }
 
 .sidebar h2 {
   font-size: 18px;
-  color: #1e3a8a;
+  color: var(--dark);
+  border-bottom: 2px solid var(--light);
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+
+.sidebar h2:not(:first-child) {
+  margin-top: 20px;
 }
 
 /* ---------- Footer (Grid) ---------- */
 .site-footer {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  background-color: #1e3a8a;
+  gap: 25px;
+  background-color: var(--dark);
   color: #fff;
-  padding: 25px 20px;
+  padding: 35px 40px;
 }
 
 .site-footer a {
@@ -173,17 +393,27 @@ figcaption {
 }
 
 .copyright {
-  grid-column: 1 / -1;   /* spans all columns */
+  grid-column: 1 / -1;           /* spans all columns */
   text-align: center;
   border-top: 1px solid #3b5bb5;
-  padding-top: 10px;
+  padding-top: 12px;
   margin-bottom: 0;
+  font-size: 14px;
+  opacity: 0.9;
 }
 
-/* ---------- Responsive: Tablet ---------- */
+/* ================================================
+   Responsive rules (kept at the end so they win)
+   ================================================ */
+
+/* ---------- Tablet ---------- */
 @media (max-width: 900px) {
   .page-layout {
-    grid-template-columns: 1fr;   /* sidebar moves below main */
+    grid-template-columns: 1fr;  /* sidebar moves below main */
+  }
+
+  .sidebar {
+    position: static;
   }
 
   .card-grid {
@@ -191,10 +421,37 @@ figcaption {
   }
 }
 
-/* ---------- Responsive: Mobile ---------- */
+/* ---------- Small tablet: stack Study Resources ---------- */
+@media (max-width: 700px) {
+  #resources {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Mobile ---------- */
 @media (max-width: 600px) {
+  .site-header {
+    padding: 35px 15px;
+  }
+
+  .site-header h1 {
+    font-size: 2rem;
+  }
+
+  .main-nav {
+    position: static;            /* no sticky nav on small screens */
+  }
+
   .main-nav ul {
-    flex-direction: column;       /* stack nav links */
+    flex-direction: column;      /* stack nav links */
+  }
+
+  .page-layout {
+    padding: 0 12px;
+  }
+
+  .section {
+    padding: 18px;
   }
 
   .card-grid {
@@ -203,24 +460,6 @@ figcaption {
 
   .site-footer {
     grid-template-columns: 1fr;
+    padding: 25px 20px;
   }
-
-  .site-header {
-    padding: 20px 10px;
-  }
-}
-
-/* ---------- Week 2: course tag ---------- */
-.tag {
-  display: inline-block;
-  background-color: #dbeafe;
-  color: #1e3a8a;
-  font-size: 13px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  margin-bottom: 8px;
-}
-
-.card a {
-  display: block;
 }
