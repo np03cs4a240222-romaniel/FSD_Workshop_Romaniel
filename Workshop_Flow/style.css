@@ -202,6 +202,10 @@ figcaption {
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
+.section .card-grid .card {
+  margin-bottom: 0;
+}
+
 .card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
@@ -462,4 +466,174 @@ figcaption {
     grid-template-columns: 1fr;
     padding: 25px 20px;
   }
+}
+
+/* ================================================
+   Week 4: forms, search, actions, pagination
+   ================================================ */
+
+.page-layout.one-col {
+  grid-template-columns: 1fr;
+  max-width: 800px;
+}
+
+/* Search bar */
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.search-form input[type="search"] {
+  flex: 1 1 200px;
+}
+
+.result-count {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Inputs and buttons */
+input[type="text"],
+input[type="search"],
+textarea,
+select {
+  width: 100%;
+  font: inherit;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.search-form select {
+  width: auto;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--main);
+  outline-offset: 1px;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  background-color: var(--main);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: var(--dark);
+}
+
+button.danger {
+  background-color: #dc2626;
+}
+
+button.danger:hover {
+  background-color: #991b1b;
+}
+
+/* Add / edit form */
+.resource-form label {
+  display: block;
+  font-weight: 600;
+  margin: 14px 0 5px;
+}
+
+.resource-form input[type="file"] {
+  display: block;
+}
+
+.form-actions {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.errors {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: 6px;
+  padding: 12px 15px 12px 35px;
+  margin-bottom: 15px;
+}
+
+p.errors {
+  padding-left: 15px;
+}
+
+/* Cards: tags, open button and Edit / Delete row */
+.card .tag {
+  margin-right: 4px;
+}
+
+.card .card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.card .card-actions a {
+  flex: 1;
+  font-size: 14px;
+}
+
+.card .card-actions .btn-edit {
+  background-color: #fff;
+  color: var(--main);
+  border: 1px solid var(--main);
+}
+
+.card .card-actions .btn-edit:hover {
+  background-color: var(--light);
+}
+
+.card .card-actions .btn-delete {
+  background-color: #fff;
+  color: #dc2626;
+  border: 1px solid #dc2626;
+}
+
+.card .card-actions .btn-delete:hover {
+  background-color: #fef2f2;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.pagination a {
+  min-width: 38px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: #fff;
+}
+
+.pagination a:hover {
+  background-color: var(--light);
+}
+
+.pagination a.current {
+  background-color: var(--main);
+  border-color: var(--main);
+  color: #fff;
 }
