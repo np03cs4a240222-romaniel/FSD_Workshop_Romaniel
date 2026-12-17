@@ -1,6 +1,6 @@
 <?php
-require __DIR__ . '/connect.php';
-require __DIR__ . '/functions.php';
+require __DIR__ . 'connect.php';
+require __DIR__ . 'functions.php';
 
 $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
 if ($id === false || $id < 1) {
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $pageTitle = 'Delete resource';
-require __DIR__ . '/header.php';
+require __DIR__ . 'header.php';
 ?>
 
   <div class="page-layout one-col">
@@ -60,4 +60,4 @@ require __DIR__ . '/header.php';
     </main>
   </div>
 
-<?php require __DIR__ . '/footer.php'; ?>
+<?php require __DIR__ . 'footer.php'; ?>

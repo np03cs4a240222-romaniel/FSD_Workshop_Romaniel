@@ -1,6 +1,6 @@
 <?php
-require __DIR__ . '/connect.php';
-require __DIR__ . '/functions.php';
+require __DIR__ . 'connect.php';
+require __DIR__ . 'functions.php';
 
 $errors = [];
 $values = [
@@ -54,4 +54,4 @@ require __DIR__ . '/header.php';
     </main>
   </div>
 
-<?php require __DIR__ . '/footer.php'; ?>
+<?php require __DIR__ . 'footer.php'; ?>

@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/config.php';
+require __DIR__ . 'config.php';
 
 $options = [
     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
@@ -11,4 +11,4 @@ try {
 } catch (PDOException $e) {
     error_log($e->getMessage());               // the real error, kept private
     exit('Something went wrong. Please try again.'); // a safe message
-}
+} 
