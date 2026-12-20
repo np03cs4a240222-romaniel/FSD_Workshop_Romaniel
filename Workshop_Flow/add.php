@@ -42,14 +42,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $courses     = getCourses($pdo);
 $pageTitle   = 'Add resource';
 $submitLabel = 'Add resource';
-require __DIR__ . '/header.php';
+require __DIR__ . 'header.php';
 ?>
 
   <div class="page-layout one-col">
     <main>
       <section class="section">
         <h2>Add resource</h2>
-<?php require __DIR__ . '/resource-form.php'; ?>
+<?php require __DIR__ . 'resource-form.php'; ?>
       </section>
     </main>
   </div>
