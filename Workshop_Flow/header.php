@@ -19,4 +19,4 @@
       <li><a href="index.php#resources">Resources</a></li>
       <li><a href="add.php">Add resource</a></li>
     </ul>
-  </nav> 
+  </nav>
