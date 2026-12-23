@@ -1,6 +1,7 @@
 <?php
-require __DIR__ . 'connect.php';
-require __DIR__ . 'functions.php';
+require 'auth_check.php'; // sends logged out users to login
+require __DIR__ . '/connect.php';
+require __DIR__ . '/functions.php';
 
 $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
 if ($id === false || $id < 1) {
@@ -80,9 +81,9 @@ require __DIR__ . '/header.php';
     <main>
       <section class="section">
         <h2>Edit resource</h2>
-<?php require __DIR__ . 'resource-form.php'; ?>
+<?php require __DIR__ . '/resource-form.php'; ?>
       </section>
     </main>
   </div>
 
-<?php require __DIR__ . 'footer.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>
