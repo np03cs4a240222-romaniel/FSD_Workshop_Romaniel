@@ -1,4 +1,5 @@
 <?php
+require 'auth_check.php'; // sends logged out users to login
 require __DIR__ . '/connect.php';
 require __DIR__ . '/functions.php';
 
